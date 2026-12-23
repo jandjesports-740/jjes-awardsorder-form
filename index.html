@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&amp;J Esports — Awards &amp; League Package Order Form</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121317;
+      --card: #181a20;
+      --border: #27272a;
+      --text: #f3f3f3;
+      --muted: #a1a1aa;
+      --orange: #f23e0c;
+      --blue: #3b66ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 110px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(59, 102, 255, 0.16);
+      color: #93b0ff;
+      border: 1px solid rgba(59, 102, 255, 0.4);
+    }
+
+    .badge.orange {
+      background: rgba(242, 62, 12, 0.16);
+      color: #ff9a7a;
+      border-color: rgba(242, 62, 12, 0.45);
+    }
+
+    section.form-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .dept-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      color: var(--orange);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 1rem;
+      color: var(--blue);
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .item-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"]:not(.qty-input),
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .option-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .option-card:has(input:checked) {
+      border-color: var(--orange);
+      background: rgba(242, 62, 12, 0.08);
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .item-grid .option-left > span {
+      white-space: nowrap;
+    }
+
+    .option-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .option-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    input[type="number"].qty-input,
+    .qty-input {
+      width: 64px;
+      min-width: 64px;
+      flex: 0 0 64px;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .price {
+      color: var(--orange);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .quote-tag {
+      color: var(--blue);
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
+    .package-box {
+      background: var(--card);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .package-box ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+
+    .package-disclaimer {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #ff9a7a;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #52525b;
+      display: inline-block;
+    }
+
+    .summary-bar {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #14161c;
+      border: 1px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 40;
+    }
+
+    .totals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .totals div span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .totals div strong {
+      font-size: 1.15rem;
+    }
+
+    .deposit strong { color: var(--orange); }
+    .quote-status { color: var(--blue); font-size: 0.85rem; font-weight: 700; }
+
+    button[type="submit"] {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>J&amp;J Esports — Awards &amp; League Package Order Form</h1>
+      <p>Individual custom awards, custom fabrication builds, digital deliverables, and 12-week turnkey league packages.</p>
+      <div class="badge-row">
+        <span class="badge orange">50% Upfront Deposit Required</span>
+      </div>
+    </header>
+
+    <form action="https://formsubmit.co/jandjesports@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New J&J Esports Awards / League Package Order" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="calculated_subtotal" id="hiddenSubtotal" value="$0.00" />
+      <input type="hidden" name="calculated_deposit_50" id="hiddenDeposit" value="$0.00" />
+      <input type="hidden" name="quote_pending_flag" id="hiddenQuoteFlag" value="None" />
+
+      <section class="form-section">
+        <span class="dept-tag">Intake</span>
+        <h2>1. Client &amp; League Info</h2>
+        <div class="grid-2">
+          <label class="field">Contact / League Director Name
+            <input type="text" name="client_name" required />
+          </label>
+          <label class="field">League / Team Name
+            <input type="text" name="league_name" required />
+          </label>
+          <label class="field">Email Address
+            <input type="email" name="email" required />
+          </label>
+          <label class="field">Order Type
+            <select name="order_type">
+              <option value="Individual Award / Asset Order">Individual Award / Asset Order</option>
+              <option value="12-Week Turnkey League Package">12-Week Turnkey League Package</option>
+              <option value="Custom Fabrication Build">Custom Fabrication Build (Fab Shop Quote)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <span class="dept-tag">Department 1 — Creative &amp; Digital</span>
+        <h2>2. Design Tiers &amp; Digital Assets</h2>
+
+        <h3>Design Tiers</h3>
+        <div class="item-grid-wide">
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="10" name="design_tier[]" value="Tier 1 ($10)" />
+              <span>Tier 1 — Simple Design &amp; Winner Stickers<span class="option-sub">Clean layouts, number badges, quick-turn graphics</span></span>
+            </span>
+            <span class="price">$10.00</span>
+          </label>
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="25" name="design_tier[]" value="Tier 2 ($20-$30)" />
+              <span>Tier 2 — Intermediate Design<span class="option-sub">Multi-element event/award artwork ($20–$30 range)</span></span>
+            </span>
+            <span class="price">$25.00</span>
+          </label>
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="0" data-quote="true" name="design_tier[]" value="Tier 3 ($50+ Custom)" />
+              <span>Tier 3 — Custom Build<span class="option-sub">Complex multi-asset builds &amp; custom suites</span></span>
+            </span>
+            <span class="quote-tag">$50+ Quote</span>
+          </label>
+        </div>
+
+        <h3>Digital Assets &amp; Overlays (Flat $10 Rate)</h3>
+        <div class="item-grid-wide">
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="10" name="digital_items[]" value="Winner Stickers / Overlays ($10)" />
+              <span>Winner Stickers / Overlays<span class="option-sub">Flat fee once initial setup is complete</span></span>
+            </span>
+            <span class="price">$10.00</span>
+          </label>
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="10" name="digital_items[]" value="Winner & Championship Pictures ($10)" />
+              <span>Winner &amp; Championship Pictures<span class="option-sub">Flat fee per deliverable template set</span></span>
+            </span>
+            <span class="price">$10.00</span>
+          </label>
+        </div>
+
+        <h3>12-Week Turnkey League Package</h3>
+        <div class="package-box">
+          <label class="option-card">
+            <span class="option-left">
+              <input type="checkbox" class="calc-item" data-price="0" data-quote="true" name="league_package" value="12-Week Turnkey League Package (Quote)" />
+              <span><strong>Select 12-Week Turnkey League Package</strong><span class="option-sub">Includes 3 awards, 12 winner stickers, 12 winner pictures, 12 race flyers, and year-end championship assets</span></span>
+            </span>
+            <span class="quote-tag">Package Quote</span>
+          </label>
+          <ul>
+            <li>3 awards (selected/configured in Sections 3 &amp; 4)</li>
+            <li>Weekly winner stickers &amp; winner pictures</li>
+            <li>Race flyers &amp; year-end championship assets</li>
+          </ul>
+          <div class="package-disclaimer">Scope boundary: Does NOT include social media management or written recaps/write-ups.</div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <span class="dept-tag">Department 2 — Physical Awards &amp; Fabrication</span>
+        <h2>3. Trophies, Plaques, Checks &amp; Catalog Awards</h2>
+        <p class="note">All glassware is UV-printed (no etching). Enter quantities for any physical award you want multiplied.</p>
+
+        <h3>Custom Fabrication &amp; Specialty Awards</h3>
+        <div class="item-grid-wide">
+          <label class="option-card">
+            <span class="option-left"><input type="checkbox" class="calc-item" data-price="0" data-quote="true" name="specialty_awards[]" value="Custom Physical Trophy (Ryan Fab Shop)" /><span>Custom Physical Trophy (Fab Shop)<span class="option-sub">Custom fabrication build with Ryan's shop</span></span></span>
+            <span class="option-right"><input type="number" min="1" value="1" class="qty-input" name="qty_custom_trophy" /><span class="quote-tag">Quote</span></span>
+          </label>
+          <label class="option-card">
+            <span class="option-left"><input type="checkbox" class="calc-item" data-price="0" data-quote="true" name="specialty_awards[]" value="Championship Plaque" /><span>Championship / Series Plaque<span class="option-sub">Custom plate layout &amp; mounting</span></span></span>
+            <span class="option-right"><input type="number" min="1" value="1" class="qty-input" name="qty_plaque" /><span class="quote-tag">Quote</span></span>
+          </label>
+          <label class="option-card">
+            <span class="option-left"><input type="checkbox" class="calc-item" data-price="0" data-quote="true" name="specialty_awards[]" value="Oversized Presentation Check" /><span>Oversized Presentation Check<span class="option-sub">Sponsor / payout / championship ceremony board</span></span></span>
+            <span class="option-right"><input type="number" min="1" value="1" class="qty-input" name="qty_check" /><span class="quote-tag">Quote</span></span>
+          </label>
+        </div>
+
+        <h3>&nbsp;Drinkware</h3>
+        <div class="item-grid-wide">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="11.50" name="drinkware[]" value="Can-Shaped Glass (16 oz) - $11.50" /><span>Can-Shaped Glass (16 oz)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$11.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="9.00" name="drinkware[]" value="Rocks Glass (10.5 oz) - $9.00" /><span>Rocks Glass (10.5 oz)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$9.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="15.50" name="drinkware[]" value="Shaker Pint Glass (16 oz) - $15.50" /><span>Shaker Pint Glass (16 oz)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$15.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="25.00" name="drinkware[]" value="Tapered Stainless Tumbler (20 oz) - $25.00" /><span>Tapered Stainless Tumbler (20 oz)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$25.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="22.00" name="drinkware[]" value="Water Bottle w/ Straw Lid (32 oz) - $22.00" /><span>Water Bottle w/ Straw Lid (32 oz)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$22.00</span></span></label>
+        </div>
+
+        <h3>Matte Colored Frame Posters</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="36.00" name="matte_poster[]" value="8x10 - $36.00" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$36.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="36.00" name="matte_poster[]" value="8x12 - $36.00" /><span>8&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$36.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="35.50" name="matte_poster[]" value="11x14 - $35.50" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$35.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="33.00" name="matte_poster[]" value="12x12 - $33.00" /><span>12&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$33.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="39.50" name="matte_poster[]" value="12x16 - $39.50" /><span>12&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$39.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="41.50" name="matte_poster[]" value="12x18 - $41.50" /><span>12&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$41.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="47.00" name="matte_poster[]" value="16x16 - $47.00" /><span>16&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$47.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="48.50" name="matte_poster[]" value="16x20 - $48.50" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$48.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="52.50" name="matte_poster[]" value="16x24 - $52.50" /><span>16&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$52.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="56.50" name="matte_poster[]" value="18x24 - $56.50" /><span>18&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$56.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="57.00" name="matte_poster[]" value="20x20 - $57.00" /><span>20&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$57.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="95.00" name="matte_poster[]" value="24x36 - $95.00" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$95.00</span></span></label>
+        </div>
+        <p style="background-color: rgba(59, 102, 255, 0); color: rgb(255, 0, 0);"><b style="color: rgb(59, 102, 255);">Frame Colors</b></p>
+        <div class="swatches">
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#2146a9" /><span class="chip" style="background:#2146a9;"></span>#2146a9</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#a53d38" /><span class="chip" style="background:#a53d38;"></span>#a53d38</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#297d37" /><span class="chip" style="background:#297d37;"></span>#297d37</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#a17bb7" /><span class="chip" style="background:#a17bb7;"></span>#a17bb7</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#f47237" /><span class="chip" style="background:#f47237;"></span>#f47237</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#9fd6be" /><span class="chip" style="background:#9fd6be;"></span>#9fd6be</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#fbc4cb" /><span class="chip" style="background:#fbc4cb;"></span>#fbc4cb</label>
+          <label class="swatch"><input type="checkbox" name="matte_colors[]" value="#fcd951" /><span class="chip" style="background:#fcd951;"></span>#fcd951</label>
+        </div>
+
+        <h3>Foam Board Prints</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="8.00" name="foam_board[]" value="5x7 - $8.00" /><span>5&times;7</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$8.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="9.50" name="foam_board[]" value="8x8 - $9.50" /><span>8&times;8</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$9.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="12.00" name="foam_board[]" value="8x10 - $12.00" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$12.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="12.00" name="foam_board[]" value="11x11 - $12.00" /><span>11&times;11</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$12.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="20.00" name="foam_board[]" value="11x14 - $20.00" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$20.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="15.00" name="foam_board[]" value="12x18 - $15.00" /><span>12&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$15.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="20.50" name="foam_board[]" value="16x16 - $20.50" /><span>16&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$20.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="27.50" name="foam_board[]" value="16x20 - $27.50" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$27.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="30.50" name="foam_board[]" value="18x24 - $30.50" /><span>18&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$30.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="41.00" name="foam_board[]" value="20x30 - $41.00" /><span>20&times;30</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$41.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="51.00" name="foam_board[]" value="24x36 - $51.00" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$51.00</span></span></label>
+        </div>
+
+        <h3>Enhanced Matte Paper Framed Poster</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="21.00" name="enhanced_poster[]" value="8x10 - $21.00" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$21.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="24.00" name="enhanced_poster[]" value="10x10 - $24.00" /><span>10&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$24.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="31.00" name="enhanced_poster[]" value="11x14 - $31.00" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$31.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="29.50" name="enhanced_poster[]" value="12x12 - $29.50" /><span>12&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$29.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="32.50" name="enhanced_poster[]" value="12x16 - $32.50" /><span>12&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$32.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="33.00" name="enhanced_poster[]" value="12x18 - $33.00" /><span>12&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$33.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="34.00" name="enhanced_poster[]" value="14x14 - $34.00" /><span>14&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$34.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="38.00" name="enhanced_poster[]" value="16x16 - $38.00" /><span>16&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$38.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="43.00" name="enhanced_poster[]" value="16x20 - $43.00" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$43.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="43.50" name="enhanced_poster[]" value="18x18 - $43.50" /><span>18&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$43.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="46.50" name="enhanced_poster[]" value="18x24 - $46.50" /><span>18&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$46.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="56.50" name="enhanced_poster[]" value="20x30 - $56.50" /><span>20&times;30</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$56.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="76.00" name="enhanced_poster[]" value="24x36 - $76.00" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$76.00</span></span></label>
+        </div>
+        <p style="background-color: rgba(59, 102, 255, 0);"><b style="color: rgb(255, 0, 0);">Frame Colors</b></p>
+        <div class="swatches">
+          <label class="swatch"><input type="checkbox" name="enhanced_colors[]" value="#000000" /><span class="chip" style="background:#000000;"></span>#000000</label>
+          <label class="swatch"><input type="checkbox" name="enhanced_colors[]" value="#d4a489" /><span class="chip" style="background:#d4a489;"></span>#d4a489</label>
+          <label class="swatch"><input type="checkbox" name="enhanced_colors[]" value="#ffffff" /><span class="chip" style="background:#ffffff;"></span>#ffffff</label>
+        </div>
+
+        <h3>Framed Canvas</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="28.00" name="framed_canvas[]" value="8x10 - $28.00" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$28.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="31.00" name="framed_canvas[]" value="9x12 - $31.00" /><span>9&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$31.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="35.00" name="framed_canvas[]" value="11x14 - $35.00" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$35.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="47.00" name="framed_canvas[]" value="12x12 - $47.00" /><span>12&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$47.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="51.00" name="framed_canvas[]" value="12x16 - $51.00" /><span>12&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$51.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="45.50" name="framed_canvas[]" value="12x18 - $45.50" /><span>12&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$45.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="57.50" name="framed_canvas[]" value="16x16 - $57.50" /><span>16&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$57.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="61.50" name="framed_canvas[]" value="16x20 - $61.50" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$61.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="71.50" name="framed_canvas[]" value="18x24 - $71.50" /><span>18&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$71.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="71.50" name="framed_canvas[]" value="20x28 - $71.50" /><span>20&times;28</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$71.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="76.50" name="framed_canvas[]" value="20x30 - $76.50" /><span>20&times;30</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$76.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="82.00" name="framed_canvas[]" value="24x32 - $82.00" /><span>24&times;32</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$82.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="100.00" name="framed_canvas[]" value="24x36 - $100.00" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$100.00</span></span></label>
+        </div>
+        <p style="background-color: rgba(59, 102, 255, 0);"><b style="color: rgb(242, 62, 12);">Frame Colors</b></p>
+        <div class="swatches">
+          <label class="swatch"><input type="checkbox" name="canvas_colors[]" value="#000000" /><span class="chip" style="background:#000000;"></span>#000000</label>
+          <label class="swatch"><input type="checkbox" name="canvas_colors[]" value="#3b2d22" /><span class="chip" style="background:#3b2d22;"></span>#3b2d22</label>
+          <label class="swatch"><input type="checkbox" name="canvas_colors[]" value="#ffffff" /><span class="chip" style="background:#ffffff;"></span>#ffffff</label>
+        </div>
+
+        <h3>Premium Luster Photo Paper Framed Poster</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="24.00" name="luster_poster[]" value="8x10 - $24.00" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$24.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="26.50" name="luster_poster[]" value="10x10 - $26.50" /><span>10&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$26.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="32.50" name="luster_poster[]" value="11x14 - $32.50" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$32.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="30.50" name="luster_poster[]" value="12x12 - $30.50" /><span>12&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$30.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="36.00" name="luster_poster[]" value="12x16 - $36.00" /><span>12&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$36.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="37.50" name="luster_poster[]" value="12x18 - $37.50" /><span>12&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$37.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="35.50" name="luster_poster[]" value="14x14 - $35.50" /><span>14&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$35.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="40.00" name="luster_poster[]" value="16x16 - $40.00" /><span>16&times;16</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$40.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="50.00" name="luster_poster[]" value="16x20 - $50.00" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$50.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="48.00" name="luster_poster[]" value="18x18 - $48.00" /><span>18&times;18</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$48.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="56.50" name="luster_poster[]" value="18x24 - $56.50" /><span>18&times;24</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$56.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="93.00" name="luster_poster[]" value="24x36 - $93.00" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$93.00</span></span></label>
+        </div>
+        <p style="background-color: rgba(59, 102, 255, 0); color: rgb(255, 0, 0);"><b style="color: rgb(242, 62, 12);">Frame Colors</b></p>
+        <div class="swatches">
+          <label class="swatch"><input type="checkbox" name="luster_colors[]" value="#000000" /><span class="chip" style="background:#000000;"></span>#000000</label>
+          <label class="swatch"><input type="checkbox" name="luster_colors[]" value="#d4a489" /><span class="chip" style="background:#d4a489;"></span>#d4a489</label>
+          <label class="swatch"><input type="checkbox" name="luster_colors[]" value="#ffffff" /><span class="chip" style="background:#ffffff;"></span>#ffffff</label>
+        </div>
+
+        <h3>Glossy Metal Print</h3>
+        <div class="item-grid">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="39.50" name="metal_print[]" value="8x10 - $39.50" /><span>8&times;10</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$39.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="54.50" name="metal_print[]" value="11x14 - $54.50" /><span>11&times;14</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$54.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="50.00" name="metal_print[]" value="12x12 - $50.00" /><span>12&times;12</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$50.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="80.50" name="metal_print[]" value="16x20 - $80.50" /><span>16&times;20</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$80.50</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="150.00" name="metal_print[]" value="20x30 - $150.00" /><span>20&times;30</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$150.00</span></span></label>
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="213.50" name="metal_print[]" value="24x36 - $213.50" /><span>24&times;36</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$213.50</span></span></label>
+        </div>
+
+        <h3>Pennant</h3>
+        <div class="item-grid-wide">
+          <label class="option-card"><span class="option-left"><input type="checkbox" class="calc-item" data-price="15.00" name="pennant[]" value="18x21 - $15.00" /><span>Pennant (18&times;21)</span></span><span class="option-right"><input type="number" min="1" value="1" class="qty-input" /><span class="price">$15.00</span></span></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <span class="dept-tag">Production Specs</span>
+        <h2>4. Award, Engraving &amp; Photo Specs</h2>
+        <div class="grid-3">
+          <label class="field">Divisions / Classes<input type="text" name="divisions" placeholder="Late Models, Street Stocks, Trucks" /></label>
+          <label class="field">Car Numbers / Driver Names<input type="text" name="car_numbers" placeholder="#74, #0, P1–P3 winners" /></label>
+          <label class="field">Event / Season Date<input type="text" name="event_date" placeholder="2027 Spring Series" /></label>
+        </div>
+        <div class="grid-2" style="margin-top:14px;">
+          <label class="field">Text / UV Print / Plate Placement<input type="text" name="print_placement" placeholder="Front centered, rim logo, back specs" /></label>
+          <label class="field">Sponsor Logos / Drive Link<input type="text" name="asset_links" placeholder="Google Drive / Dropbox URL" /></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <span class="dept-tag">Final Details</span>
+        <h2>5. Design Scope &amp; Deposit Terms</h2>
+        <label class="field">Custom Artwork, Shipping &amp; Fabrication Notes
+          <textarea name="design_notes" placeholder="Color preferences, shipping vs. local pickup, delivery deadline..."></textarea>
+        </label>
+        <p class="note" style="margin-top:12px;">Standard orders require a <strong>50% upfront deposit</strong> before work starts. Quote-pending items (Tier 3, custom fab shop trophies, plaques, oversized checks, and 12-week league packages) are confirmed via email.</p>
+      </section>
+
+      <div class="summary-bar">
+        <div class="totals">
+          <div><span>Estimated Subtotal</span><strong id="subtotalDisplay">$0.00</strong></div>
+          <div class="deposit"><span>50% Upfront Deposit</span><strong id="depositDisplay">$0.00</strong></div>
+          <div id="quoteStatusDisplay" class="quote-status"></div>
+        </div>
+        <button type="submit">Submit Order Request</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.option-card');
+    const subtotalEl = document.getElementById('subtotalDisplay');
+    const depositEl = document.getElementById('depositDisplay');
+    const quoteStatusEl = document.getElementById('quoteStatusDisplay');
+    const hiddenSubtotal = document.getElementById('hiddenSubtotal');
+    const hiddenDeposit = document.getElementById('hiddenDeposit');
+    const hiddenQuoteFlag = document.getElementById('hiddenQuoteFlag');
+
+    function updateTotals() {
+      let total = 0;
+      let hasQuote = false;
+
+      cards.forEach((card) => {
+        const box = card.querySelector('.calc-item');
+        if (!box || !box.checked) return;
+        const qtyInput = card.querySelector('.qty-input');
+        const qty = qtyInput ? Math.max(1, parseInt(qtyInput.value || '1', 10)) : 1;
+        const price = parseFloat(box.dataset.price || '0');
+        total += price * qty;
+        if (box.dataset.quote === 'true') hasQuote = true;
+      });
+
+      const fmtTotal = '$' + total.toFixed(2);
+      const fmtDeposit = '$' + (total * 0.5).toFixed(2);
+
+      subtotalEl.textContent = fmtTotal;
+      depositEl.textContent = fmtDeposit;
+      quoteStatusEl.textContent = hasQuote ? 'Includes Quote-Pending Item(s)' : '';
+
+      hiddenSubtotal.value = fmtTotal;
+      hiddenDeposit.value = fmtDeposit;
+      hiddenQuoteFlag.value = hasQuote ? 'Includes Quote-Pending Item(s)' : 'None';
+    }
+
+    document.querySelectorAll('.calc-item, .qty-input').forEach((el) => {
+      el.addEventListener('change', updateTotals);
+      el.addEventListener('input', updateTotals);
+    });
+  </script>
+</body>
+</html>
+
